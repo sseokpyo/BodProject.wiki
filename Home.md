@@ -1,0 +1,25 @@
+
+```
+--MEMBER 테이블 생성
+CREATE TABLE MEMBER(
+    MID NVARCHAR2(30),   --이메일아이디
+    MPW NVARCHAR2(20),      --회원비밀번호
+    MNAME NVARCHAR2(5),     --회원이름
+    MADDR NVARCHAR2(50),    --회원주소
+    MNICK NVARCHAR2(20),    --회원닉네임
+    MBIRTH DATE,            --회원생년월일
+    MGENDER NVARCHAR2(2),   --회원성별
+    MPHONE NUMBER,          --회원휴대번호
+    MPROFILE NVARCHAR2(200) --회원프로필파일이름
+);
+
+--MEMBER 테이블 제약조건
+ALTER TABLE MEMBER
+ADD CONSTRAINT PK_MID PRIMARY KEY(MID); --회원 아이디 PK
+ALTER TABLE MEMBER
+MODIFY MPW NOT NULL     --회원비밀번호 NN
+MODIFY MNAME NOT NULL   --회원이름 NN
+MODIFY MPHONE NOT NULL;  --회원휴대전화 NN
+ALTER TABLE MEMBER
+ADD CONSTRAINT UK_MNICK UNIQUE(MNICK); --회원닉네임 UNIQUE
+```
